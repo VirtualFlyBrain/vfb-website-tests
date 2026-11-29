@@ -1,9 +1,9 @@
 import { test, expect } from './fixtures';
-import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags } from './helpers';
+import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags, APP_PATH } from './helpers';
 
 test.describe('VFB Term Info — Split-GAL4 image (VFB_00063821)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'VFB_00063821', 'VFB_00063821');

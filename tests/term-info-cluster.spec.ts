@@ -1,9 +1,9 @@
 import { test } from './fixtures';
-import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags } from './helpers';
+import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags, APP_PATH } from './helpers';
 
 test.describe('VFB Term Info — scRNAseq cluster (VFBseq_00001616)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'VFBseq_00001616', 'VFBseq_00001616');

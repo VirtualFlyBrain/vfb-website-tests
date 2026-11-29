@@ -5,6 +5,13 @@ import { expect, type Page, type TestInfo } from '@playwright/test';
  * (v2-dev, v2-staging) are typically slower and need extended timeouts.
  */
 export const BASE_URL = process.env.VFB_BASE_URL ?? 'https://v3.virtualflybrain.org/';
+/**
+ * Path of the VFB app, relative to BASE_URL. Production redirects the site root
+ * here, but v2-dev serves the website home page at its root, so specs go to
+ * the app directly.
+ */
+export const APP_PATH = 'org.geppetto.frontend/geppetto';
+
 export const IS_PRODUCTION = /^https:\/\/v[23]\.virtualflybrain\.org/.test(BASE_URL);
 
 /** Multiplier applied to most timeouts when targeting a non-production server. */

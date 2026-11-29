@@ -1,9 +1,9 @@
 import { test, expect } from './fixtures';
-import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags } from './helpers';
+import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags, APP_PATH } from './helpers';
 
 test.describe('VFB Term Info — individual neuron (VFB_jrchk7yg)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'VFB_jrchk7yg', 'VFB_jrchk7yg');

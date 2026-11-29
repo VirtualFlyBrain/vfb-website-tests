@@ -1,11 +1,11 @@
 import { test, expect } from './fixtures';
-import { dismissQuickHelp, searchAndSelect, clickQueryAndExpectResults, LONG_TEST_TIMEOUT } from './helpers';
+import { dismissQuickHelp, searchAndSelect, clickQueryAndExpectResults, LONG_TEST_TIMEOUT, APP_PATH } from './helpers';
 
 // ── Classification link navigates to parent class ───────────────────────────
 
 test.describe('VFB Term Info Links — classification (FBbt_00045051)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00045051', 'FBbt_00045051');
@@ -29,7 +29,7 @@ test.describe('VFB Term Info Links — classification (FBbt_00045051)', () => {
 
 test.describe('VFB Term Info Links — available images (FBbt_00045051)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00045051', 'FBbt_00045051');
@@ -53,7 +53,7 @@ test.describe('VFB Term Info Links — available images (FBbt_00045051)', () => 
 
 test.describe('VFB Term Info Links — references (Berg2025)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     // Search result for 'Berg2025' also returns Berg2025aroi (Male CNS neuropil ROIs),
@@ -86,7 +86,7 @@ test.describe('VFB Term Info Links — references (Berg2025)', () => {
 
 test.describe('VFB Term Info Links — cross references (VFB_00063821)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'VFB_00063821', 'VFB_00063821');
@@ -114,7 +114,7 @@ test.describe('VFB Term Info Links — cross references (VFB_00063821)', () => {
 test.describe('VFB Term Info Links — queries (FBbt_00045051)', () => {
   test.setTimeout(LONG_TEST_TIMEOUT);
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00045051', 'FBbt_00045051');
@@ -130,7 +130,7 @@ test.describe('VFB Term Info Links — queries (FBbt_00045051)', () => {
 test.describe('VFB Term Info Links — neuron queries and cross references (VFB_jrchk7yg)', () => {
   test.setTimeout(LONG_TEST_TIMEOUT);
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'VFB_jrchk7yg', 'VFB_jrchk7yg');
@@ -167,7 +167,7 @@ test.describe('VFB Term Info Links — neuron queries and cross references (VFB_
 test.describe('VFB Term Info Links — neuron class queries (FBbt_00100163)', () => {
   test.setTimeout(LONG_TEST_TIMEOUT);
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00100163', 'FBbt_00100163');

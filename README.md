@@ -27,6 +27,10 @@ npm run test:v2-dev
 # Run against any server
 VFB_BASE_URL=https://your-server.example.com/ npm test
 
+# VFB_BASE_URL is the host root: specs open the app at
+# org.geppetto.frontend/geppetto under it (v2-dev serves the website home page
+# at its root, so going to "/" does not reach the app)
+
 # Run a specific test file
 npx playwright test tests/term-info-neuron.spec.ts
 
@@ -282,21 +286,24 @@ Tests the Term Info panel content for six different VFB entity types. Each entit
 
 ### Circuit Browser tests
 
-#### `circuit-browser.spec.ts` — MBON21, MB-C1_R, LHCENT3_R (11 tests)
+#### `circuit-browser.spec.ts` — LC12 → giant fiber (types), MBON21 → LHCENT3_R (neurons) (12 tests)
+
+The Circuit Browser searches VFBquery's `/circuit_paths`. Graph data is read from the ForceGraph2D React component's props.
 
 | Test | Description |
 |------|-------------|
-| Circuit Browser tab shows expected controls | Neuron 1/2 inputs, paths slider, weight field, Run Query & Clear buttons |
-| Run Query disabled until both neurons set | Disabled with 0 or 1 neuron, enabled with both |
-| typing MBON21 in Neuron 1 shows autocomplete options | Dropdown includes VFB_jrchk0f9 |
-| selecting MBON21 populates Neuron 1 field | Input contains "MBON21" |
-| typing MB-C1_R in Neuron 2 shows autocomplete options | Dropdown includes 5813021291 |
-| selecting MB-C1_R populates Neuron 2 field | Input contains "MB-C1_R" |
-| running a query shows a loading indicator | Spinner appears after clicking Run Query |
-| MBON21 -> LHCENT3_R query returns connectivity results | "Cholinergic" label visible after query |
-| Clear button resets the neuron fields | Both inputs empty, Run Query disabled |
-| edge data includes synapse weight | Link weight contains 71; label contains "synapsed" (read from ForceGraph2D React component props) |
-| graph nodes have short names and long names | MBON21 node: classLabel="MBON21", name with FlyEM-HB ID, title=VFB ID; same for LHCENT3_R |
+| shows the query controls | From/To inputs, swap button, # Paths slider, Min Weight field, Run Query & Clear buttons |
+| Run Query is disabled until both ends are set | Disabled with 0 or 1 term, enabled with both |
+| search offers neuron types tagged Class and neurons tagged Individual | MBON21 search: the type is tagged `Class`, the hemibrain neuron `Individual` |
+| choosing a term fills the field and shows its tag | LC12 fills From with a `Class` tag |
+| a neuron in one field limits the other to its connectome, until it is replaced by a type | From = FlyWire DNp01: To offers only FlyWire neurons (plus types); From = LC12 type: To offers other connectomes' neurons again |
+| Clear resets the fields | Both inputs empty, Run Query disabled |
+| queries /circuit_paths with the two types | Request has source=FBbt_00100484, target=FBbt_00004020 |
+| draws a path from LC12 to DNp01 with type symbols as titles | Class nodes titled "LC12" and "DNp01", plus at least one intermediate type |
+| links are labelled with synapses and share of input | Each link reads `N · x%`; tooltip has synapses and connected neuron pairs |
+| legend lets you switch between connectomes | Dataset list includes FlyWire; switching dataset redraws a graph from LC12 |
+| Show example neurons draws individual neurons | `instance_graph` request; neuron nodes titled with their type and showing their own name |
+| finds the direct 71-synapse hemibrain connection | MBON21 → LHCENT3_R, 1 path, Min Weight 50: two neuron nodes, one link of 71 synapses, no example-neurons option |
 
 ### Viewer tests
 
