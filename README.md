@@ -202,7 +202,7 @@ Tests the Term Info panel content for six different VFB entity types. Each entit
 | shows anatomical relationships | "soma location", "is part of", "adult brain" from non-prediction sources |
 | shows query options including NBLAST similarity | "NBLAST" and "similar morphology" |
 | shows graphs section | "Show location" and "Show classification" |
-| shows circuit browser link | "Circuit Browser Query" |
+| shows circuit browser link | "Add to Circuit Browser Query" section with an "Add … to Circuit Browser Query" link |
 | shows cross references | "Neuprint" and "neuronbridge" |
 | shows downloads | "OBJ" (mesh), "SWC" (skeleton), "Woolz" (slices), "NRRD" (signal) |
 | shows alignment template | "JRC2018Unisex" |

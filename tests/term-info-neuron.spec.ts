@@ -70,7 +70,7 @@ test.describe('VFB Term Info — individual neuron (VFB_jrchk7yg)', () => {
   });
 
   test('shows circuit browser link', async ({ page }) => {
-    await expectSection(page, 'Add Neuron to Circuit Browser', 'Circuit Browser Query');
+    await expectSection(page, 'Add to Circuit Browser Query', 'to Circuit Browser Query');
   });
 
   test('shows cross references', async ({ page }) => {
