@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import type { APIRequestContext, Browser, TestInfo } from '@playwright/test';
-import { BASE_URL, SLOW_FACTOR } from './helpers';
+import { BASE_URL, SLOW_FACTOR, APP_PATH } from './helpers';
 
 /**
  * Site health checks, used to tell "the live site is down" apart from real regressions.
@@ -89,7 +89,7 @@ export async function checkSiteHealth(browser: Browser, request: APIRequestConte
   });
 
   try {
-    await page.goto('/', { timeout: 60_000 * SLOW_FACTOR });
+    await page.goto(APP_PATH, { timeout: 60_000 * SLOW_FACTOR });
     await page.locator('i.fa-search.arrowsStyle').first().click({ timeout: 60_000 * SLOW_FACTOR });
     await page.locator('input#searchInput').fill(SMOKE_QUERY, { timeout: 10_000 * SLOW_FACTOR });
     await page.locator('li.searchResult').first().waitFor({ state: 'visible', timeout: 30_000 * SLOW_FACTOR });

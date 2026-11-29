@@ -1,4 +1,5 @@
 import { test, expect, Page } from './fixtures';
+import { APP_PATH } from './helpers';
 
 const VFB_ID = 'VFB_jrchk7yg';
 const NEURON_NAME = 'WEDPN2A_R (FlyEM-HB:885788485)';
@@ -30,7 +31,7 @@ async function sliceCanvasHash(page: Page): Promise<number> {
 
 test.describe('VFB Slice Viewer (WEDPN2A_R — VFB_jrchk7yg)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');
@@ -108,7 +109,7 @@ test.describe('VFB Slice Viewer (WEDPN2A_R — VFB_jrchk7yg)', () => {
 
 test.describe('VFB 3D Viewer (WEDPN2A_R — VFB_jrchk7yg)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');
@@ -207,7 +208,7 @@ test.describe('VFB 3D Viewer (WEDPN2A_R — VFB_jrchk7yg)', () => {
 
 test.describe('VFB Layers Panel (WEDPN2A_R — VFB_jrchk7yg)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');

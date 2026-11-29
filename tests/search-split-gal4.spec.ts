@@ -1,4 +1,5 @@
 import { test, expect, Page } from './fixtures';
+import { APP_PATH } from './helpers';
 
 /** Open the search panel and optionally type a query. */
 async function openSearchAndQuery(page: Page, query?: string) {
@@ -30,7 +31,7 @@ async function retriggerSearch(searchInput: Page['locator'] extends (...args: in
 
 test.describe('VFB Search — Split-GAL4 driver (MB099C)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');
@@ -103,7 +104,7 @@ test.describe('VFB Search — Split-GAL4 driver (MB099C)', () => {
 
 test.describe('VFB Search Filters — Split-GAL4 driver (MB099C)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');

@@ -6,6 +6,7 @@ import {
   VERY_LONG_OP_TIMEOUT,
   SLOW_FACTOR,
   withTimeoutLabel,
+  APP_PATH,
 } from './helpers';
 
 // The Term Context graph can take several minutes to load after navigation,
@@ -109,7 +110,7 @@ async function openGraphView(page: Page, linkText: string, testInfo?: TestInfo) 
 
 test.describe('VFB Term Context — classification graph (FBbt_00004020)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00004020', 'FBbt_00004020', testInfo);
@@ -169,7 +170,7 @@ test.describe('VFB Term Context — classification graph (FBbt_00004020)', () =>
 
 test.describe('VFB Term Context — location graph (FBbt_00004020)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00004020', 'FBbt_00004020', testInfo);
@@ -209,7 +210,7 @@ test.describe('VFB Term Context — location graph (FBbt_00004020)', () => {
 
 test.describe('VFB Term Context — location graph (FBbt_00110000 / mushroom body alpha lobe slice)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     await searchAndSelect(page, 'FBbt_00110000', 'FBbt_00110000', testInfo);

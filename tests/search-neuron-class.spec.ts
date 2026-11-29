@@ -1,4 +1,5 @@
 import { test, expect, Page } from './fixtures';
+import { APP_PATH } from './helpers';
 
 /** Open the search panel and optionally type a query. */
 async function openSearchAndQuery(page: Page, query?: string) {
@@ -14,7 +15,7 @@ async function openSearchAndQuery(page: Page, query?: string) {
 
 test.describe('VFB Search', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     // Dismiss the quick help dialog if it appears
@@ -56,7 +57,7 @@ test.describe('VFB Search', () => {
 
 test.describe('VFB Search Filters', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
 
     const skipBtn = page.locator('text=SKIP INTRO');

@@ -1,9 +1,9 @@
 import { test, expect } from './fixtures';
-import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags } from './helpers';
+import { dismissQuickHelp, searchAndSelect, expectSection, expectNameTags, APP_PATH } from './helpers';
 
 test.describe('VFB Term Info — dataset (Berg2025)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
     // Search result for 'Berg2025' also returns Berg2025aroi (Male CNS neuropil ROIs),

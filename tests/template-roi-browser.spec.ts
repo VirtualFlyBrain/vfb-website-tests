@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { dismissQuickHelp, LONG_TEST_TIMEOUT, VERY_LONG_OP_TIMEOUT, withTimeoutLabel } from './helpers';
+import { dismissQuickHelp, LONG_TEST_TIMEOUT, VERY_LONG_OP_TIMEOUT, withTimeoutLabel, APP_PATH } from './helpers';
 
 // The ROI tree takes a long time to load (~50s on production, longer on v2-dev)
 // The ROI tree is the slowest single operation in the suite — give the test
@@ -8,7 +8,7 @@ test.setTimeout(VERY_LONG_OP_TIMEOUT + LONG_TEST_TIMEOUT);
 
 test.describe('VFB Template ROI Browser', () => {
   test.beforeEach(async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
 
@@ -110,7 +110,7 @@ test.describe('VFB Template ROI Browser — deep navigation (SLP)', () => {
 test.setTimeout(VERY_LONG_OP_TIMEOUT + LONG_TEST_TIMEOUT);
 
   test.beforeEach(async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto(APP_PATH);
     await page.waitForLoadState('networkidle');
     await dismissQuickHelp(page);
 
